@@ -729,7 +729,7 @@ impl<'a> App<'a> {
 									"color: {}",
 									match self.state.color {
 										Color::Rgb(r, g, b) =>
-											Rgb::from((r, g, b)).to_hex_string(),
+											Rgb::from([r, g, b]).to_hex_string(),
 										_ => format!("{:?}", self.state.color)
 											.to_lowercase(),
 									}
@@ -818,7 +818,7 @@ impl<'a> App<'a> {
 							"color: {}",
 							match self.state.color {
 								Color::Rgb(r, g, b) =>
-									Rgb::from((r, g, b)).to_hex_string(),
+									Rgb::from([r, g, b]).to_hex_string(),
 								_ => format!("{:?}", self.state.color)
 									.to_lowercase(),
 							}
