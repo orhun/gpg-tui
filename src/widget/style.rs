@@ -38,7 +38,7 @@ impl<'a> From<&'a str> for Color {
 				"lightmagenta" => TuiColor::LightMagenta,
 				"lightcyan" => TuiColor::LightCyan,
 				"white" => TuiColor::White,
-				_ => match Rgb::from_hex_str(&format!("#{s}")) {
+				_ => match Rgb::from_hex(s) {
 					Ok(rgb) => TuiColor::Rgb(
 						rgb.red() as u8,
 						rgb.green() as u8,
@@ -80,5 +80,7 @@ mod tests {
 		assert_eq!(TuiColor::Rgb(18, 49, 47), Color::from("12312F").get());
 		assert_eq!(TuiColor::Rgb(255, 242, 255), Color::from("FFF2FF").get());
 		assert_eq!(TuiColor::Gray, Color::from("FF00FX").get());
+		assert_eq!(TuiColor::Rgb(152, 157, 69), Color::from("#989D45").get());
+		assert_eq!(TuiColor::Rgb(255, 0, 0), Color::from("f00").get());
 	}
 }
